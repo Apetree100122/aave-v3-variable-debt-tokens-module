@@ -1,6 +1,5 @@
 import fetch from "node-fetch";
 import type { ContractTag, ITagService } from "atq-types";
-
 // Aave's official subgraphs, as listed under "Active deployments" in
 // https://github.com/aave/protocol-subgraphs/blob/master/README.md and published by
 // Aave's Graph account 0xc18b1bea4d7a2b351bc048266dc24121d5916adc. Each entry pins the
@@ -16,7 +15,6 @@ const PAGE = 1000;
 const DEADLINE_MS = 180_000;
 const ADDRESS = /^0x[0-9a-f]{40}$/;
 const ZERO = `0x${"0".repeat(40)}`;
-
 // Every reserve of the market, with no filter on whether it is active or frozen: a
 // retired reserve still has a live variable debt token contract. Reserve IDs have no
 // sequential field, so the ID is the cursor. Only variable debt tokens are read; aTokens
@@ -38,13 +36,11 @@ interface Reserve {
   vToken: { id: unknown } | null;
   pool: { pool: unknown } | null;
 }
-
 function address(value: unknown, field: string): string {
   const v = typeof value === "string" ? value.toLowerCase() : "";
   if (!ADDRESS.test(v) || v === ZERO) throw new Error(`Invalid ${field} in the Aave V3 subgraph response.`);
   return v;
 }
-
 // Token symbols are free text set by token deployers. They are rendered as
 // plain text: control characters, markup and Markdown characters are removed.
 function plain(value: unknown): string {
@@ -56,7 +52,6 @@ function plain(value: unknown): string {
     .replace(/\s+/g, " ")
     .trim();
 }
-
 async function page(url: string, apiKey: string, last: string, deadline: number): Promise<Reserve[]> {
   const left = deadline - Date.now();
   if (left <= 0) throw new Error("The Aave V3 subgraph did not answer in time; no partial result is returned.");
@@ -78,11 +73,10 @@ async function page(url: string, apiKey: string, last: string, deadline: number)
   } catch (e) {
     // Gateway errors are not echoed, since they can include the API key.
     throw new Error(`Could not read the complete Aave V3 reserve list: ${e instanceof Error && !e.message.includes(apiKey) ? e.message : "request failed"}`);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
+  } finally 
+{
+clearTimeout(timer);
+}} 
 export const returnTags: ITagService["returnTags"] = async (chainId: string, apiKey: string | null): Promise<ContractTag[]> => {
   if (typeof chainId !== "string" || !Object.hasOwn(CHAINS, chainId)) throw new Error(`Unsupported Chain ID: ${String(chainId)}.`);
   if (typeof apiKey !== "string" || !/^\S+$/.test(apiKey)) throw new Error("A Graph API key is required.");
@@ -114,11 +108,12 @@ export const returnTags: ITagService["returnTags"] = async (chainId: string, api
         "Public Name Tag": tag,
         "Project Name": "Aave",
         "UI/Website Link": "https://app.aave.com/",
-        "Public Note": `Aave V3 variable debt token on ${chain.label}: the non-transferable ERC-20 token that tracks variable-rate debt in ${symbol} owed to the Aave V3 Pool ${pool}. Underlying token ${asset}.`,
-      });
-    }
-    if (rows.length < PAGE) break;
-  }
-  if (!tags.size) throw new Error(`The Aave V3 subgraph for ${chain.label} returned no variable debt tokens.`);
+        "Public Note": `Aave V3 variable debt token on ${chain.label}: the non-transferable ERC-20 token that tracks variable-rate debt in ${symbol} owed to the Aave V3 Pool ${pool}. Underlying token ${asset}.`, }
+);
+}
+if (rows.length < PAGE) break;
+}
+  if (!tags.size) throw new Error(`The Aave V3 subgraph for 
+${chain.label} returned no variable debt tokens.`);
   return [...tags.values()];
 };
