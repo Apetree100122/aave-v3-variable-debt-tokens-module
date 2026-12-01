@@ -7,9 +7,10 @@ dist/
 # Coverage
 coverage/
 
-# Environment files
+# Local environment files
 .env
 .env.*
+!.env.example
 
 # Logs
 *.log
@@ -20,15 +21,8 @@ yarn-error.log*
 # TypeScript cache
 *.tsbuildinfo
 
-# OS/editor files
+# Editor and OS files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-
-
-
-
-
-###original node_modules dist###
