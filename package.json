@@ -3,8 +3,21 @@
   "version": "1.0.0",
   "description": "Address tags for Aave V3 variable debt token contracts, read from Aave's official subgraphs on The Graph Network.",
   "type": "module",
-  "main": "dist/main.mjs",
-  "types": "dist/main.d.mts",
+  "main": "./dist/main.mjs",
+  "types": "./dist/main.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.mts",
+      "import": "./dist/main.mjs"
+    }
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "TROUBLESHOOTING.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
   "license": "MIT",
   "engines": {
     "node": ">=20"
@@ -16,7 +29,8 @@
   "scripts": {
     "build": "tsc",
     "check": "tsc --noEmit",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "atq-types": "^1.1.5",
