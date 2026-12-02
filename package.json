@@ -1,5 +1,5 @@
 {
-  "name": "aave-v3-variable-debt-tokens-module",
+  "name": "@apetree100122/aave-v3-variable-debt-tokens-module",
   "version": "1.0.0",
   "description": "Address tags for Aave V3 variable debt token contracts, read from Aave's official subgraphs on The Graph Network.",
   "keywords": [
@@ -28,6 +28,7 @@
   "sideEffects": false,
   "license": "MIT",
   "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
   "engines": {
