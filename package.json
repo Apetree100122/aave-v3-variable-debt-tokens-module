@@ -2,6 +2,14 @@
   "name": "aave-v3-variable-debt-tokens-module",
   "version": "1.0.0",
   "description": "Address tags for Aave V3 variable debt token contracts, read from Aave's official subgraphs on The Graph Network.",
+  "keywords": [
+    "aave",
+    "aave-v3",
+    "defi",
+    "ethereum",
+    "variable-debt",
+    "contract-tags"
+  ],
   "type": "module",
   "main": "./dist/main.mjs",
   "types": "./dist/main.d.mts",
@@ -19,6 +27,9 @@
   ],
   "sideEffects": false,
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -30,7 +41,8 @@
     "build": "tsc",
     "check": "tsc --noEmit",
     "clean": "rm -rf dist",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check"
   },
   "dependencies": {
     "atq-types": "^1.1.5",
