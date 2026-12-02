@@ -32,3 +32,17 @@ You should receive an acknowledgment as soon as practical. Please allow reasonab
 - Pin and review subgraph deployment IDs and dependencies.
 - Verify that API responses contain valid addresses and complete reserve data before using generated tags.
 - Treat subgraph and gateway failures as unavailable data; do not publish partial results.
+
+## Recent Changes
+
+For the full dated file-change record, see the [CHANGELOG](CHANGELOG.md).
+
+Changes authored by Alexander Petree on 2026-12-01 include:
+
+- Project and source-directory documentation, a troubleshooting guide, and a changelog.
+- Package metadata and TypeScript build configuration for publishing and validating the package.
+- Repository hygiene updates, including `.gitignore` and `.env.example`.
+- A repository validation script (`scripts/check.sh`) that checks runtime versions, installs locked dependencies, type-checks and builds the package, audits dependencies, checks shell syntax and common secret patterns, and validates package contents.
+- A security policy and a beta source-available license.
+
+See [CHANGELOG.md](CHANGELOG.md) for the itemized file-level details.
